@@ -1,0 +1,30 @@
+{
+  "event_id": "inc-4821",
+  "report_type": "incident",
+  "title": "Checkout API Outage - Post-Incident Report",
+  "prepared_for": "Engineering & Support",
+  "accent_color": "#B91C1C",
+  "data": {
+    "incident_id": "INC-4821",
+    "severity": "SEV2",
+    "service": "checkout-api",
+    "started_at": "2026-12-09T14:02:00Z",
+    "resolved_at": "2026-12-09T15:19:00Z",
+    "impact": "About 18% of checkout attempts failed with HTTP 503 during peak afternoon traffic.",
+    "customers_affected": 2340,
+    "root_cause": "A connection-pool limit lowered in the 14:00 config deploy exhausted database connections under load.",
+    "timeline": [
+      {"at": "2026-12-09T14:00:00Z", "event": "Config deploy rolls out to checkout-api."},
+      {"at": "2026-12-09T14:02:00Z", "event": "Error rate alarm fires; on-call paged."},
+      {"at": "2026-12-09T14:31:00Z", "event": "DB connection exhaustion identified."},
+      {"at": "2026-12-09T15:05:00Z", "event": "Config rolled back."},
+      {"at": "2026-12-09T15:19:00Z", "event": "Error rate back to baseline; incident resolved."}
+    ],
+    "action_items": [
+      {"task": "Add pool-size limits to config validation", "owner": "Priya", "due": "2026-12-20"},
+      {"task": "Alert on DB connection saturation above 80%", "owner": "Marco", "due": "2026-12-18"},
+      {"task": "Canary config deploys before full rollout", "owner": "Unassigned"},
+      {"task": "Post status-page update", "owner": "Support", "done": true}
+    ]
+  }
+}

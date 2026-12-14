@@ -1,0 +1,23 @@
+{
+  "event_id": "sales-2026-11-acme",
+  "report_type": "sales_summary",
+  "title": "November 2026 Sales Review",
+  "prepared_for": "Acme Outdoor Co. leadership",
+  "accent_color": "#0F766E",
+  "data": {
+    "period": "November 2026",
+    "currency": "USD",
+    "previous_revenue": 182000,
+    "target_revenue": 210000,
+    "line_items": [
+      {"product": "Trail Pack 40L", "region": "West", "units": 820, "revenue": 73800},
+      {"product": "Trail Pack 40L", "region": "East", "units": 410, "revenue": 36900},
+      {"product": "Ultralight Tent", "region": "West", "units": 150, "revenue": 44850},
+      {"product": "Ultralight Tent", "region": "Central", "units": 60, "revenue": 17940},
+      {"product": "Camp Stove", "region": "East", "units": 390, "revenue": 17550},
+      {"product": "Camp Stove", "region": "Central", "units": 210, "revenue": 9450},
+      {"product": "Rain Shell", "region": "West", "units": 95, "revenue": 12350}
+    ]
+  },
+  "options": {"ai_summary": true}
+}

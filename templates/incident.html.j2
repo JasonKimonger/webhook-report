@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h2>Overview</h2>
+<table class="kpis" cellspacing="6">
+  <tr>
+    <td><div class="kpi-value">{{ data.severity }}</div><div class="kpi-label">Severity</div></td>
+    <td><div class="kpi-value">{{ m.status }}</div><div class="kpi-label">Status</div></td>
+    <td><div class="kpi-value">{{ m.duration_text }}</div><div class="kpi-label">Duration</div></td>
+    <td><div class="kpi-value">{{ "{:,}".format(data.customers_affected) if data.customers_affected is not none else "n/a" }}</div><div class="kpi-label">Customers affected</div></td>
+    <td><div class="kpi-value">{{ m.open_actions }}/{{ m.total_actions }}</div><div class="kpi-label">Actions open</div></td>
+  </tr>
+</table>
+<table class="data" cellspacing="0">
+  <tr><td width="22%"><b>Incident</b></td><td>{{ data.incident_id }}</td></tr>
+  <tr><td><b>Service</b></td><td>{{ data.service }}</td></tr>
+  <tr><td><b>Started</b></td><td>{{ data.started_at | dt }}</td></tr>
+  <tr><td><b>Resolved</b></td><td>{{ data.resolved_at | dt if data.resolved_at else "Not yet resolved" }}</td></tr>
+  <tr><td><b>Impact</b></td><td>{{ data.impact }}</td></tr>
+  <tr><td><b>Root cause</b></td><td>{{ data.root_cause or "Under investigation" }}</td></tr>
+</table>
+
+{% if data.timeline %}
+<h2>Timeline</h2>
+<table class="data" cellspacing="0">
+  <tr><th width="26%">Time (UTC)</th><th>Event</th></tr>
+  {% for e in data.timeline %}
+  <tr><td>{{ e.at | dt }}</td><td>{{ e.event }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if data.action_items %}
+<h2>Action items</h2>
+<table class="data" cellspacing="0">
+  <tr><th width="52%">Task</th><th width="18%">Owner</th><th width="16%">Due</th><th width="14%">Status</th></tr>
+  {% for a in data.action_items %}
+  <tr><td>{{ a.task }}</td><td>{{ a.owner }}</td><td>{{ a.due or "-" }}</td><td>{{ "Done" if a.done else "Open" }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

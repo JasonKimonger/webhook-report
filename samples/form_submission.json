@@ -1,0 +1,30 @@
+{
+  "event_id": "form-7f3a91",
+  "report_type": "form_submission",
+  "title": "New Client Intake - Brightline Dental",
+  "prepared_for": "Sales team",
+  "accent_color": "#7C3AED",
+  "data": {
+    "form_name": "Marketing Automation Intake",
+    "submitted_at": "2026-12-12T18:45:00Z",
+    "respondent": {
+      "name": "Dana Whitfield",
+      "role": "Practice Manager",
+      "company": "Brightline Dental",
+      "email": "dana@example.com"
+    },
+    "answers": [
+      {"question": "What are you hoping to automate?", "answer": "Appointment reminders, review requests after visits, and a monthly newsletter."},
+      {"question": "Current tools", "answer": "Google Sheets for patient follow-ups, Mailchimp free plan."},
+      {"question": "Monthly budget", "answer": "$500-$1,000"},
+      {"question": "Timeline", "answer": "Live before February."},
+      {"question": "Anything else?", "answer": ""}
+    ],
+    "ratings": [
+      {"label": "Urgency", "score": 4},
+      {"label": "Budget fit", "score": 3},
+      {"label": "Technical readiness", "score": 2},
+      {"label": "Decision authority", "score": 5}
+    ]
+  }
+}

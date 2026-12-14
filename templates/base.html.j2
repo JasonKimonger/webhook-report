@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page {
+    size: letter;
+    margin: 1.6cm 1.6cm 2cm 1.6cm;
+    @frame footer { -pdf-frame-content: footer; bottom: 0.8cm; margin-left: 1.6cm; margin-right: 1.6cm; height: 0.8cm; }
+  }
+  body { font-family: Helvetica; font-size: 9.5pt; color: #111827; line-height: 1.35; }
+  .band { background-color: {{ accent }}; color: #ffffff; padding: 14px 16px 10px 16px; }
+  .band .kind { font-size: 8pt; letter-spacing: 1px; text-transform: uppercase; }
+  .band h1 { font-size: 19pt; margin: 2px 0 2px 0; }
+  .band .meta { font-size: 8.5pt; }
+  h2 { font-size: 11.5pt; color: {{ accent }}; border-bottom: 1px solid #E5E7EB; padding-bottom: 2px; margin: 16px 0 6px 0; -pdf-keep-with-next: true; }
+  .muted { color: #6B7280; }
+  .summary { background-color: #F3F4F6; padding: 10px 12px; margin-top: 12px; }
+  .summary .headline { font-size: 11pt; font-weight: bold; margin-bottom: 4px; }
+  .summary .src { font-size: 7.5pt; color: #6B7280; }
+  ul { margin: 2px 0 2px 0; padding-left: 14px; }
+  li { margin-bottom: 1px; }
+  table.kpis td { background-color: #F9FAFB; border: 1px solid #E5E7EB; padding: 8px; text-align: center; }
+  .kpi-value { font-size: 15pt; font-weight: bold; }
+  .kpi-label { font-size: 7.5pt; color: #6B7280; text-transform: uppercase; }
+  table.data { width: 100%; }
+  table.data th { background-color: #F3F4F6; text-align: left; padding: 4px 6px; font-size: 8pt; color: #374151; border-bottom: 1px solid #D1D5DB; }
+  table.data td { padding: 4px 6px; border-bottom: 1px solid #F0F1F3; vertical-align: top; }
+  td.num, table.data th.num { text-align: right; }
+  .risk { color: #B91C1C; }
+  .chart-caption { font-size: 8pt; color: #6B7280; margin: 6px 0 2px 0; -pdf-keep-with-next: true; }
+  #footer { font-size: 7.5pt; color: #9CA3AF; }
+</style>
+</head>
+<body>
+  <div class="band">
+    <div class="kind">{{ label }}</div>
+    <h1>{{ title }}</h1>
+    <div class="meta">
+      {% if prepared_for %}Prepared for {{ prepared_for }} &middot; {% endif %}Generated {{ generated_at | dt }} &middot; Event {{ event_id }}
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="headline">{{ summary.headline }}</div>
+    <ul>{% for p in summary.key_points %}<li>{{ p }}</li>{% endfor %}</ul>
+    {% if summary.risks %}
+    <div><b class="risk">Watch:</b></div>
+    <ul>{% for r in summary.risks %}<li class="risk">{{ r }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div><b>Recommended next step:</b> {{ summary.recommendation }}</div>
+    <div class="src">{% if summary_source == "claude" %}Summary written by Claude from the payload data; figures below are computed directly.{% else %}Summary generated from the payload data.{% endif %}</div>
+  </div>
+
+  {% block body %}{% endblock %}
+
+  {% if charts %}
+  <h2>Charts</h2>
+  {% for caption, png in charts %}
+  <div class="chart-caption">{{ caption }}</div>
+  <img src="data:image/png;base64,{{ png }}" width="460">
+  {% endfor %}
+  {% endif %}
+
+  <div id="footer">{{ title }} &middot; {{ label }} &middot; page <pdf:pagenumber> of <pdf:pagecount></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h2>Respondent</h2>
+<table class="data" cellspacing="0">
+  <tr><td width="22%"><b>Name</b></td><td>{{ data.respondent.name }}</td></tr>
+  {% if data.respondent.role %}<tr><td><b>Role</b></td><td>{{ data.respondent.role }}</td></tr>{% endif %}
+  {% if data.respondent.company %}<tr><td><b>Company</b></td><td>{{ data.respondent.company }}</td></tr>{% endif %}
+  {% if data.respondent.email %}<tr><td><b>Email</b></td><td>{{ data.respondent.email }}</td></tr>{% endif %}
+  <tr><td><b>Form</b></td><td>{{ data.form_name }}</td></tr>
+  <tr><td><b>Submitted</b></td><td>{{ data.submitted_at | dt }}</td></tr>
+  {% if m.avg_rating is not none %}<tr><td><b>Average rating</b></td><td>{{ "%.1f" | format(m.avg_rating) }} / 5</td></tr>{% endif %}
+</table>
+
+{% if data.answers %}
+<h2>Answers</h2>
+<table class="data" cellspacing="0">
+  {% for a in data.answers %}
+  <tr><td width="34%"><b>{{ a.question }}</b></td><td>{{ a.answer if a.answer.strip() else "(no answer)" }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if data.ratings and data.ratings | length < 2 %}
+<h2>Ratings</h2>
+<table class="data" cellspacing="0">
+  {% for r in data.ratings %}<tr><td>{{ r.label }}</td><td class="num">{{ r.score }} / 5</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

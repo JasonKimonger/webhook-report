@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h2>Key figures &mdash; {{ data.period }}</h2>
+<table class="kpis" cellspacing="6">
+  <tr>
+    <td><div class="kpi-value">{{ m.total_revenue | money(m.currency) }}</div><div class="kpi-label">Revenue</div></td>
+    <td><div class="kpi-value">{{ "{:,}".format(m.total_units) }}</div><div class="kpi-label">Units</div></td>
+    <td><div class="kpi-value">{{ m.avg_price | money(m.currency, 2) }}</div><div class="kpi-label">Avg price</div></td>
+    <td><div class="kpi-value">{{ m.change_pct | pct(signed=True) }}</div><div class="kpi-label">vs previous</div></td>
+    <td><div class="kpi-value">{{ m.attainment_pct | pct }}</div><div class="kpi-label">of target</div></td>
+  </tr>
+</table>
+
+<h2>By product</h2>
+<table class="data" cellspacing="0">
+  <tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Share</th></tr>
+  {% for r in m.by_product %}
+  <tr><td>{{ r.name }}</td><td class="num">{{ "{:,}".format(r.units) }}</td><td class="num">{{ r.revenue | money(m.currency) }}</td><td class="num">{{ "{:.0%}".format(r.share) }}</td></tr>
+  {% endfor %}
+</table>
+
+{% if m.by_region | length > 1 %}
+<h2>By region</h2>
+<table class="data" cellspacing="0">
+  <tr><th>Region</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Share</th></tr>
+  {% for r in m.by_region %}
+  <tr><td>{{ r.name }}</td><td class="num">{{ "{:,}".format(r.units) }}</td><td class="num">{{ r.revenue | money(m.currency) }}</td><td class="num">{{ "{:.0%}".format(r.share) }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

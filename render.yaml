@@ -1,0 +1,20 @@
+# Render Blueprint: New → Blueprint → pick this repo. Secrets marked sync:false are asked for on first deploy.
+services:
+  - type: web
+    name: webhook-report
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: PYTHONPATH=src uvicorn reporter.app:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: DRIVE_WEBHOOK_URL
+        sync: false
+      - key: DRIVE_WEBHOOK_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
