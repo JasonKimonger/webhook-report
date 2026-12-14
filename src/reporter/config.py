@@ -28,16 +28,21 @@ class Settings:
         return bool(self.drive_webhook_url and self.drive_webhook_token)
 
 
+def _env(name: str, default: str = "") -> str:
+    """Env var with surrounding whitespace and quotes removed (common copy-paste accidents in dashboards)."""
+    return os.environ.get(name, default).strip().strip("'\"").strip()
+
+
 def load_settings() -> Settings:
     load_dotenv()
-    secret = os.environ.get("WEBHOOK_SECRET", "")
+    secret = _env("WEBHOOK_SECRET")
     if not secret:
         raise RuntimeError("WEBHOOK_SECRET is not set")
     return Settings(
         webhook_secret=secret,
-        drive_webhook_url=os.environ.get("DRIVE_WEBHOOK_URL", ""),
-        drive_webhook_token=os.environ.get("DRIVE_WEBHOOK_TOKEN", ""),
-        anthropic_api_key=os.environ.get("ANTHROPIC_API_KEY", ""),
-        claude_model=os.environ.get("CLAUDE_MODEL", "claude-opus-5-5"),
-        local_output_dir=os.environ.get("LOCAL_OUTPUT_DIR", "out"),
+        drive_webhook_url=_env("DRIVE_WEBHOOK_URL"),
+        drive_webhook_token=_env("DRIVE_WEBHOOK_TOKEN"),
+        anthropic_api_key=_env("ANTHROPIC_API_KEY"),
+        claude_model=_env("CLAUDE_MODEL", "claude-opus-5-5"),
+        local_output_dir=_env("LOCAL_OUTPUT_DIR", "out"),
     )

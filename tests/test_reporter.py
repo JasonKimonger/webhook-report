@@ -292,6 +292,15 @@ def test_oversized_body_is_413():
     assert client.post("/webhook", content=body, headers={"X-Timestamp": "1", "X-Signature": "x"}).status_code == 413
 
 
+def test_settings_strip_pasted_whitespace_and_quotes(monkeypatch):
+    from reporter.config import load_settings
+    monkeypatch.setenv("WEBHOOK_SECRET", "  abc\n")
+    monkeypatch.setenv("DRIVE_WEBHOOK_TOKEN", '"tok" ')
+    monkeypatch.setenv("DRIVE_WEBHOOK_URL", " https://x/exec ")
+    s = load_settings()
+    assert (s.webhook_secret, s.drive_webhook_token, s.drive_webhook_url) == ("abc", "tok", "https://x/exec")
+
+
 def test_healthz_and_unknown_job():
     client = make_client()
     h = client.get("/healthz").json()
